@@ -11,17 +11,31 @@
     <div class="controls no-print">
         <h1>Employee Label Generator</h1>
         <p>Upload a CSV file containing Employee Code and Name to generate <strong>5.2 cm × 1.1 cm</strong> printable labels.</p>
-        
+
         <div class="upload-section">
-            <input type="file" id="csvFileInput" accept=".csv" />
+            <input type="file" id="csvFileInput" accept=".csv,text/csv" />
             <button id="printBtn" disabled>Print / Save as PDF</button>
             <button id="sampleBtn" class="secondary">Load Sample Data</button>
         </div>
 
+        <div class="options-row">
+            <label>
+                Code Column:
+                <select id="codeColSelect" disabled></select>
+            </label>
+            <label>
+                Name Column:
+                <select id="nameColSelect" disabled></select>
+            </label>
+            <label class="checkbox-label">
+                <input type="checkbox" id="showBorders" checked />
+                Show label borders
+            </label>
+        </div>
+
         <div class="instructions">
             <small>
-                <strong>Expected CSV Format:</strong> Two columns (e.g., <code>Code,Name</code>). 
-                When printing, set Margins to <strong>None</strong> or <strong>Minimum</strong> and Scale to <strong>100%</strong>.
+                Supports UTF-8 CSVs, quoted commas, and multi-word names. In Print dialog: set Margins to <strong>None/Minimum</strong>, Scale to <strong>100%</strong>, and uncheck <strong>Headers and footers</strong>.
             </small>
         </div>
         <div id="status" class="status"></div>
