@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Label Generator (5.2cm x 1.1cm)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="controls no-print">
+        <h1>Employee Label Generator</h1>
+        <p>Upload a CSV file containing Employee Code and Name to generate <strong>5.2 cm × 1.1 cm</strong> printable labels.</p>
+        
+        <div class="upload-section">
+            <input type="file" id="csvFileInput" accept=".csv" />
+            <button id="printBtn" disabled>Print / Save as PDF</button>
+            <button id="sampleBtn" class="secondary">Load Sample Data</button>
+        </div>
+
+        <div class="instructions">
+            <small>
+                <strong>Expected CSV Format:</strong> Two columns (e.g., <code>Code,Name</code>). 
+                When printing, set Margins to <strong>None</strong> or <strong>Minimum</strong> and Scale to <strong>100%</strong>.
+            </small>
+        </div>
+        <div id="status" class="status"></div>
+    </div>
+
+    <div id="labelsContainer" class="labels-grid"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
